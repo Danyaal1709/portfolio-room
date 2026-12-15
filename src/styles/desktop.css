@@ -1,0 +1,211 @@
+.device.developer-desktop {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    repeating-linear-gradient(130deg, transparent 0 42px, #b2ded71a 43px 44px),
+    radial-gradient(ellipse at 76% 93%, #c08355 0%, #45666a 27%, transparent 58%),
+    linear-gradient(145deg, #162e36, #23474c 60%, #263840);
+  color: #eef4ed;
+  font-size: 16px;
+}
+
+.developer-desktop :is(button, input, select) { font: inherit; }
+.developer-desktop svg { width: 23px; height: 23px; flex: none; }
+.developer-desktop :is(button, input, select, a):focus-visible {
+  outline: 2px solid #e8c67e;
+  outline-offset: -2px;
+}
+
+.developer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 11px;
+  background: #10232be8;
+  font-weight: 720;
+}
+.developer-desktop .developer-top button { font-size: 14px; padding: 3px 8px; }
+.developer-workspace { position: relative; display: grid; align-content: start; min-height: 0; padding: 7px 10px 0; }
+.developer-launcher { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; }
+.developer-desktop .developer-launcher button {
+  grid-column: span 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px;
+  border-color: #6ea09c50;
+  background: #183137e8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.developer-desktop .developer-launcher button:nth-child(-n + 2) {
+  grid-column: span 5;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 12px;
+  font-size: 18px;
+  font-weight: 720;
+  background: #254950;
+}
+.developer-launcher button:nth-child(-n + 2) svg { width: 30px; height: 30px; }
+.developer-desktop .developer-launcher button:hover, .developer-desktop .developer-dock button:hover { background: #3a6060; }
+.developer-launcher svg, .developer-dock svg { color: #ecd099; }
+
+.developer-dock {
+  justify-self: end;
+  display: flex;
+  gap: 4px;
+  margin: 0 9px 8px;
+  border: 1px solid #a6c1b67c;
+  border-radius: 10px;
+  padding: 4px;
+  background: #15292de8;
+  box-shadow: 0 4px 12px #0e202759;
+}
+.developer-desktop .developer-dock button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 37px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+}
+.developer-desktop .developer-dock button[aria-pressed='true'] { background: #365959; border-color: #87b6ab; }
+.developer-dock button[data-open='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 5px;
+  height: 3px;
+  border-radius: 5px;
+  background: #c9efda;
+}
+
+.developer-window {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: clip;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #91ada5;
+  border-radius: 8px;
+  background: #eff3ea;
+  color: #1c3032;
+  box-shadow: 0 4px 12px #0f292b55;
+  animation: developer-window-open .12s ease-out;
+}
+@keyframes developer-window-open { from { opacity: .8; } to { opacity: 1; } }
+
+/* The existing chair crosses the lower-left of the monitor at the desk camera. */
+.physical-screen .developer-window { height: 168px; }
+.developer-window__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 6px 3px 9px;
+  background: #214750;
+  color: #f5f5ec;
+}
+.developer-window__bar svg { width: 18px; height: 18px; color: #f1d59d; }
+.developer-window__bar h2 { margin: 0; font-size: 18px; }
+.developer-desktop .developer-window__bar button { padding: 0 8px; font-size: 19px; line-height: 1.15; }
+.developer-window__body {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #67817a #e3ebe1;
+}
+.developer-window__body:focus { outline: none; }
+.developer-window__body :is(button, select, a):focus-visible { outline-color: #2b766c; }
+.developer-desktop .developer-window__body button { padding: 3px 7px; color: #153f47; background: #e0ece3; border-color: #95b0a7; }
+.developer-desktop .developer-window__body button:hover { background: #cce2d8; }
+.developer-window__body a { color: #15574f; font-weight: 700; }
+
+.developer-filter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #a7bdb5;
+  background: #e3ebe1;
+  font-size: 14px;
+}
+.developer-filter label { font-weight: 730; }
+.developer-filter select { max-width: 100%; padding: 2px 6px; background: #f9fbf5; color: #173a40; border: 1px solid #78968f; border-radius: 4px; }
+.developer-filter span { margin-left: auto; color: #3b5f59; }
+.developer-projects, .developer-skill-list ul { margin: 0; padding: 0; list-style: none; }
+.developer-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.developer-projects li { border-bottom: 1px solid #b8cbc2; border-inline-end: 1px solid #b8cbc2; }
+.developer-desktop .developer-projects li button {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 43px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.08;
+  text-align: left;
+}
+.developer-desktop .developer-projects li button:hover { background-color: #d3e4d8; }
+.developer-projects span { font-size: 13px; color: #3d5a55; }
+
+.developer-document { padding: 8px 10px 12px; }
+.developer-document:focus { outline: none; }
+.developer-document :is(h3, h4, p), .developer-timeline :is(h3, h4, p) { margin: 0 0 4px; }
+.developer-document h3, .developer-timeline h3 { font-size: 19px; line-height: 1.12; }
+.developer-document a { display: inline-block; margin-block: 4px; }
+.developer-contact-links { margin: 0; padding: 0; list-style: none; }
+.developer-document .developer-contact-links a { margin-block: 2px; overflow-wrap: anywhere; }
+.developer-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-bottom: 5px; font-size: 14px; }
+.developer-meta { font-size: 13px; font-weight: 650; color: #3d645a; }
+.developer-facts { display: grid; grid-template-columns: minmax(0, 105px) minmax(0, 1fr); gap: 4px 8px; margin: 7px 0 0; }
+.developer-facts dt { font-weight: 740; }
+.developer-facts dd { margin: 0; }
+
+.developer-skill-list section { padding: 4px 8px; }
+.developer-skill-list h3 { margin: 0 0 2px; font-size: 16px; }
+.developer-skill-list li { display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 3px 0; border-top: 1px solid #c6d4cb; }
+.developer-skill-list strong { font-size: 15px; }
+.developer-skill-list p { margin: 0; color: #34554f; font-size: 13px; }
+.developer-desktop :is(.developer-skill-list, .developer-related) button { font-size: 12.5px; }
+.developer-timeline { display: grid; gap: 6px; list-style: none; margin: 0; padding: 7px 9px; }
+.developer-timeline li { padding: 4px 7px; border-left: 2px solid #638e83; background: #e1ece4; }
+.developer-timeline li > p:last-child { margin-bottom: 0; }
+.developer-timeline--experience summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 5px; padding-right: 17px; cursor: pointer; list-style: none; }
+.developer-timeline--experience summary::-webkit-details-marker { display: none; }
+.developer-timeline--experience summary::after { content: '+'; position: absolute; right: 0; top: 0; color: #356e61; font-weight: 750; }
+.developer-timeline--experience details[open] summary::after { content: '−'; }
+.developer-timeline--experience summary:focus-visible { outline: 2px solid #2b766c; }
+.developer-experience__company { font-weight: 740; }
+.developer-experience__role { grid-column: 1 / -1; color: #36534d; font-size: 13px; }
+.developer-experience__body { padding-top: 6px; }
+.developer-related { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.developer-terminal { min-height: 100%; padding: 7px 9px; background: #152b30; color: #e3f2e4; font: 14px/1.3 ui-monospace, monospace; overflow-wrap: anywhere; }
+.developer-terminal p { margin: 0 0 2px; }
+.developer-terminal__entry { margin-bottom: 5px; }
+.developer-terminal__prompt, .developer-terminal form span { color: #edcc8c; }
+.developer-terminal form { display: flex; align-items: center; gap: 6px; }
+.developer-terminal input { flex: 1; width: 0; padding: 4px; background: #203d41; color: #f0fff2; border: 1px solid #89a9a0; border-radius: 4px; }
+.developer-terminal input:focus-visible { outline-color: #e8c67e; }
+.developer-terminal form button { flex: none; }
+

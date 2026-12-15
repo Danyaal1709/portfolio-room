@@ -1,0 +1,121 @@
+.room-stage[data-mobile] {
+  --room-bottom: max(.75rem, env(safe-area-inset-bottom));
+  --room-left: max(.625rem, env(safe-area-inset-left));
+  --room-right: max(.625rem, env(safe-area-inset-right));
+}
+
+.room-stage[data-mobile] .room-overlay {
+  inset: auto var(--room-right) var(--room-bottom) var(--room-left);
+  width: min(25rem, calc(100% - var(--room-left) - var(--room-right)));
+  margin-inline: auto;
+  transform: none;
+}
+.room-stage[data-mobile] .room-destinations { flex: 1; }
+.room-stage[data-mobile] .room-destinations button { flex: 1; text-align: center; }
+.room-stage[data-mobile] button,
+.app-shell:has(.room-stage[data-mobile]) .dialog .icon-button { touch-action: manipulation; }
+.room-stage[data-mobile] .room-destinations button[aria-expanded='true'] { border-color: #589f94; background: #174743; }
+.room-stage[data-mobile] .room-power {
+  position: absolute;
+  inset: auto auto calc(100% + .75rem) 50%;
+  min-width: 9.5rem;
+  transform: translateX(-50%);
+  box-shadow: 0 .4rem 1.4rem #06141670;
+  white-space: nowrap;
+}
+
+.app-shell:has(.room-stage[data-mobile]) .dialog {
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.app-shell:has(.room-stage[data-mobile]) .dialog .icon-button { min-height: 44px; }
+
+.mobile-device {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #10232b;
+  outline: none;
+}
+
+.mobile-device__rotate,
+.mobile-device__loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  text-align: center;
+}
+.mobile-device__rotate h2 { margin: 0; font-size: clamp(1.35rem, 6vw, 2rem); text-wrap: balance; }
+.mobile-device__content { min-height: 0; min-width: 0; }
+.mobile-device__content[hidden] { display: none; }
+.mobile-device .device button { min-height: 44px; touch-action: manipulation; }
+.mobile-device .device__bar { padding: .25rem .75rem; }
+.mobile-device .tv-slide {
+  align-content: safe center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-inline: clamp(.85rem, 4vw, 2.5rem);
+}
+.mobile-device .tv-slide:focus-visible { outline: 2px solid #e8c67e; outline-offset: -2px; }
+
+.mobile-device .developer-top { padding: .25rem .75rem; }
+.mobile-device .developer-desktop .developer-workspace {
+  grid-template-rows: minmax(0, 1fr);
+  padding: .4rem .75rem;
+}
+.mobile-device .developer-launcher { align-self: start; overflow: auto; }
+.mobile-device .developer-desktop .developer-dock {
+  margin-bottom: .35rem;
+}
+.mobile-device .developer-desktop .developer-dock button { width: 44px; height: 44px; }
+.mobile-device .developer-window__body :is(select, input) { min-height: 40px; font-size: 1rem; }
+.mobile-device .developer-projects li button { min-height: 48px; }
+.mobile-device .developer-window__bar button { min-width: 44px; }
+
+.room-rotate { background: #10232be8; }
+
+.landscape-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  background: #10232b;
+  color: #eef7f4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .16s ease-out, visibility 0s linear .16s;
+}
+.landscape-cover[data-preparing] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+
+.app-shell:has(> .app-shell__surface[data-rotated]) { height: 100dvh; }
+.app-shell__surface[data-rotated] {
+  position: absolute;
+  top: 0;
+  left: 100dvw;
+  width: 100dvh;
+  height: 100dvw;
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+.app-shell__surface[data-rotated] .room-stage { height: 100%; }
+.app-shell__surface[data-rotated] .room-stage[data-mobile] {
+  --room-bottom: max(.75rem, env(safe-area-inset-left));
+  --room-left: max(.625rem, env(safe-area-inset-top));
+  --room-right: max(.625rem, env(safe-area-inset-bottom));
+}
+.app-shell__surface[data-rotated] .mobile-device {
+  padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
+}
+.app-shell__surface[data-rotated] .dialog { max-height: 94dvw; }
